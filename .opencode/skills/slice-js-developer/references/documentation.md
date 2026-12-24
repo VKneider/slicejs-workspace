@@ -186,8 +186,43 @@ Rules:
   declaration, invalid namespace, dynamic sites.
 - Each namespace page lists payload, emitters, listeners, component category and `file:line`.
 - `diagram.mmd` is Mermaid and groups by namespace.
-- `diagram.html` is self-contained with inline SVG; no CDN, no JavaScript.
+- `diagram.html` is a self-contained offline interactive explorer (zero CDN dependencies) using
+  Slice's built-in Sugiyama orthogonal layout engine, namespace filtering, `LR`/`TD` orientation,
+  five visual presets (`slice-engineering`, `slice-minimal`, `blueprint-cad`, `sketch-board`,
+  `monochrome-print`), lineage highlighting, a `file:line` inspector, and one-click export to
+  Draw.io, Excalidraw, SVG, PNG, D2, Mermaid, and JSON.
 - Never hand-edit generated event docs. Change the registry or the call sites and regenerate.
+
+## 6.5 On-demand architecture diagrams (`slice diagram`)
+
+When exploring a route or component hierarchy, auditing coupling (cycles, orphans, dynamic
+`slice.build()` calls), or exporting diagrams for RFCs/reviews/slides, invoke `slice diagram`
+directly:
+
+```bash
+slice diagram --view /dashboard --open                           # interactive HTML explorer
+slice diagram --view /dashboard --format ascii                   # compact terminal tree
+slice diagram --component AppShell --depth 2 --format mmd        # Mermaid neighborhood
+slice diagram --view /dashboard -o dashboard.drawio              # Draw.io XML
+slice diagram --view /dashboard --preset sketch-board -o map.excalidraw
+slice diagram --view /dashboard --preset blueprint-cad -o map.svg
+slice diagram --events --namespace cart -o cart-events.drawio    # event flow export
+slice diagram --view /dashboard --json                           # machine-readable graph
+```
+
+Rules for agents:
+
+- **Strictly opt-in / on-demand:** component diagrams (`docs/components/*`) are **NOT** part of
+  `slice docs generate` (`all`) and are **NOT** checked by `slice docs check` or `slice build`.
+  Do **not** ask users to keep `docs/components/*` up to date on every commit or wire them into
+  stale-doc CI gates — treat them as exploratory artifacts invoked when needed.
+- **Presets (`--preset` / `--style`):** `slice-engineering` (default), `slice-minimal`,
+  `blueprint-cad`, `sketch-board`, and `monochrome-print`. All presets apply consistently to both
+  component and `--events` diagrams and across HTML, SVG, Draw.io, Excalidraw, D2, and Mermaid.
+- **Output format (`--format` or auto-inferred from `-o`):** `ascii`, `mmd`, `html`, `svg`,
+  `drawio`, `excalidraw`, `d2`, or `json`.
+- If a user explicitly asks for committed component docs snapshots, use
+  `slice docs generate components` (and `slice docs check components`).
 
 ## 7. Generated vs authored
 
@@ -208,9 +243,11 @@ Rules:
 slice docs generate            # all: agents + types + events
 slice docs generate agents     # components.js + AGENTS generated blocks
 slice docs generate types      # .d.ts + event manifest
-slice docs generate events     # docs/events/*
-slice docs check               # drift check for everything
-slice docs check agents|types|events
+slice docs generate events     # docs/events/* (--preset supported)
+slice docs generate components # opt-in: docs/components/* (--preset supported)
+slice docs check               # drift check for all (agents + types + events)
+slice docs check agents|types|events|components
+slice diagram --view / --open  # on-demand interactive component/event explorer & exporter
 ```
 
 `slice types generate` remains as an alias of `slice docs generate types`.
