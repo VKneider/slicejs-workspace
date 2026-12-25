@@ -220,11 +220,14 @@ Rules for agents:
   `drawio-classic`, `sketch-board` (Excalidraw-inspired hand-drawn SVG strokes), `blueprint-cad`,
   and `monochrome-print`. All presets apply consistently to both component and `--events` diagrams
   and respect the active Dark/Light theme and filters (WYSIWYG export with header & legend).
-- **Clean defaults & exclusions:** internal test-harness routes/components (`/__test`, `TestHarness`)
-  are excluded by default (`--include-tests` to include), and `--exclude /404,NotFound` (or
-  `Shift+Click` / **Hide from diagram** in the HTML viewer) hides arbitrary routes/nodes from both
-  canvas and exports. Large graphs automatically use 2D component packing and dense-layer sub-row
-  folding to keep exported PNG/SVG aspect ratios readable.
+- **Clean defaults & analysis modes:** internal test-harness routes/components (`/__test`, `TestHarness`)
+  are excluded by default (`--include-tests` to include), dangling routes whose targets were filtered
+  out are pruned automatically, and `--exclude /404,NotFound` (or `Shift+Click` / **Hide from diagram**
+  in the HTML viewer) hides arbitrary routes/nodes from both canvas and exports. Use
+  `--group-by category` for C4-style domain/category boxes, `--heatmap` to highlight component source
+  weight in KB, double-click any node in the HTML viewer to drill down with a breadcrumb trail, and
+  **Copy PNG to clipboard** to paste straight into PRs or docs. Large graphs automatically use 2D
+  component packing and dense-layer sub-row folding to keep exported PNG/SVG aspect ratios readable.
 - **Output format (`--format` or auto-inferred from `-o`):** `ascii`, `mmd`, `html`, `svg`,
   `drawio`, `excalidraw`, `d2`, or `json`.
 - If a user explicitly asks for committed component docs snapshots, use
