@@ -6,7 +6,7 @@ CHANGELOG
 =========
 
 1.51.0
-  Document on-demand architecture & event diagrams (`slice diagram`) and upgraded offline interactive Sugiyama event explorer (`docs/events/diagram.html`): added guidance in `references/documentation.md` and `references/config-theming-cli.md` covering `--view`, `--component`, `--events`, `--namespace`, the 5 shared visual/export presets (`slice-engineering`, `slice-minimal`, `blueprint-cad`, `sketch-board`, `monochrome-print`), zero-dependency multi-format export (`html`, `svg`, `drawio`, `excalidraw`, `d2`, `mmd`, `ascii`, `json`), and the opt-in rule that component diagrams (`docs/components/*`) are on-demand tools not enforced by `slice docs check` or `slice build`.
+  Document on-demand architecture & event diagrams (`slice diagram`) and upgraded offline interactive Sugiyama event explorer (`docs/events/diagram.html`): added guidance in `references/documentation.md` and `references/config-theming-cli.md` covering `--view`, `--component`, `--events`, `--namespace`, `--exclude`, `--include-tests`, the 6 shared visual/export presets (`slice-engineering`, `slice-minimal`, `drawio-classic`, `sketch-board` with hand-drawn SVG strokes, `blueprint-cad`, `monochrome-print`), WYSIWYG aspect-ratio-aware multi-format export (`html`, `svg`, `png`, `drawio`, `excalidraw`, `d2`, `mmd`, `ascii`, `json`), and the opt-in rule that component diagrams (`docs/components/*`) are on-demand tools not enforced by `slice docs check` or `slice build`.
   - SKILL.md, references/documentation.md, references/config-theming-cli.md, ../manifest.json.
 
 1.50.0
