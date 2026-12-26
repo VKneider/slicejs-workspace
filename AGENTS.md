@@ -33,6 +33,12 @@ then `CONTEXT.md`, then the `AGENTS.md` of the repo that owns the files you are 
 10. **Capture future features; do not implement them yet.** When the user describes a feature for
     later, create a feature file with `pnpm feature:new` and wait for explicit approval. Writing a
     feature down is not approval to build it. See [`docs/FEATURES.md`](docs/FEATURES.md).
+11. **Never hardcode package versions or component counts in landing pages.** Landing copy, hero
+    metadata, badges, timeline items, and CTAs in `repos/slice.js_docs` and
+    `repos/slicejs-components` must stay version-agnostic (no `v4.x`, `CLI v4.x`, `v2.x`, or
+    hardcoded component totals) so releases never require manual copy updates. On mobile
+    (`<= 900px`), never leave horizontal `SplitPane` drag dividers active on landing pages; stack
+    panels vertically and hide the handle so touch scrolling stays native.
 
 ## 2. Read order (and context budget)
 
