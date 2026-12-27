@@ -31,10 +31,12 @@ export const log = {
 
 export function repoByName(name) {
   const repo = manifest.repos.find((item) => item.dir === name || item.name === name);
-  if (!repo) {
-    throw new Error(`Unknown repo "${name}". Add it to workspace.config.json.`);
+  if (repo) return repo;
+  const localMatch = (manifest.localRepos || []).find((dir) => dir === name);
+  if (localMatch) {
+    return { dir: localMatch, name: localMatch, local: true };
   }
-  return repo;
+  throw new Error(`Unknown repo "${name}". Add it to workspace.config.json.`);
 }
 
 export function repoPath(repoOrName) {
